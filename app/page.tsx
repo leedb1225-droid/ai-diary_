@@ -7,7 +7,9 @@ import {
   Angry, 
   Meh, 
   Sparkles,
-  BookOpen
+  BookOpen,
+  RotateCcw,
+  Save
 } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -83,6 +85,18 @@ export default function Home() {
     } finally {
       setIsAnalyzing(false);
     }
+  };
+
+  const handleRestart = () => {
+    setDiary("");
+    setAnalysisResult(null);
+    setError(null);
+  };
+
+  const handleSave = () => {
+    if (!analysisResult) return;
+    // Logic for Google Sheets integration will go here
+    alert("일기가 성공적으로 저장되었습니다!");
   };
 
   return (
@@ -191,6 +205,24 @@ export default function Home() {
               <p className="text-xl text-[#4A5568] leading-[2] whitespace-pre-wrap font-medium">
                 {analysisResult.analysis}
               </p>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4 mt-10">
+                <button
+                  onClick={handleRestart}
+                  className="flex-1 flex items-center justify-center gap-2 bg-[#F4F7FB] text-[#8E9AAF] px-6 py-4 rounded-2xl font-bold hover:bg-[#E2E8F0] hover:text-[#4A5568] transition-all"
+                >
+                  <RotateCcw className="w-5 h-5" />
+                  <span>재시작</span>
+                </button>
+                <button
+                  onClick={handleSave}
+                  className="flex-1 flex items-center justify-center gap-2 bg-[#7C5CFF] text-white px-6 py-4 rounded-2xl font-bold shadow-lg shadow-[#7C5CFF]/20 hover:scale-[1.02] transition-all active:scale-[0.98]"
+                >
+                  <Save className="w-5 h-5" />
+                  <span>일기 저장</span>
+                </button>
+              </div>
             </div>
           )}
         </div>
